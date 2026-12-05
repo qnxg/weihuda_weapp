@@ -33,7 +33,6 @@ export default {
         // 'trend/index', // 成绩趋势
         'experimentGrade/index', // 物理实验成绩查询
         'PEQuery/index', // 体测成绩查询
-        'PEQuery/eye', // 视力查询
         // 'course/index', // 课程信息查询
         'experimentArrange/index', // 物理实验安排查询
         'examSchedule/index', // 考试安排

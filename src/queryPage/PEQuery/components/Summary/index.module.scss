@@ -1,0 +1,78 @@
+@use 'sass:color';
+@use '~@/utils/scss/global' as *;
+
+.container {
+  @include shadow;
+  @include flex(space-between, center);
+  width: $defaultWidth;
+  margin: 22px auto 0 auto;
+  padding: 26px;
+  box-sizing: border-box;
+
+  .info {
+    @include flex(normal, flex-start, column);
+    flex: 1;
+    min-width: 0;
+
+    .student {
+      @include flex(flex-start, baseline);
+      min-width: 0;
+
+      .name {
+        font-size: $fontNormal;
+        font-weight: bold;
+        color: $primaryTextColor;
+        letter-spacing: 0.2px;
+      }
+
+      .number {
+        margin-left: 16px;
+        font-size: $fontMedium;
+        color: $thirdTextColor;
+      }
+    }
+
+    .grade {
+      align-self: flex-start;
+      margin-top: 12px;
+      padding: 0 20px;
+      height: 44px;
+      line-height: 44px;
+      border-radius: 22px;
+      font-size: $fontMedium;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+  }
+
+  .score {
+    flex: none;
+    margin-left: 20px;
+    font-size: 72px;
+    font-weight: bold;
+    line-height: 1;
+    color: $primaryTextColor;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    @include darkShadow;
+
+    .info {
+      .student {
+        .name {
+          color: $darkTextColor;
+        }
+
+        .number {
+          color: color.adjust($darkTextColor, $lightness: -15%, $space: hsl);
+        }
+      }
+    }
+
+    .score {
+      color: $darkTextColor;
+    }
+  }
+}
