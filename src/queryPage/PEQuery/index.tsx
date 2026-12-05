@@ -1,8 +1,8 @@
-import { Navigator } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import React, { useCallback, useEffect, useState } from 'react'
-import Card from './components/Card'
-import HalfCard from './components/HalfCard'
+import EyeCard from './components/EyeCard'
+import MetricList from './components/MetricList'
+import Summary from './components/Summary'
 import { getFitnessApi, type Fitness } from '@/apis/pt/fitness'
 import { getCurrentXnXq } from '@/apis/semester'
 import { getUserInfoApi } from '@/apis/userInfo'
@@ -10,17 +10,6 @@ import NoData from '@/components/NoData'
 import PullRefresh from '@/components/PullRefresh'
 import Tab from '@/components/Tab'
 import usePromise from '@/utils/hooks/usePromise'
-
-// 把对象用&连接起来
-const obj2query = (obj: any): string => {
-  let res = ''
-  for (const key in obj) {
-    if (obj.hasOwnProperty(key)) {
-      res += `${key}=${obj[key]}&`
-    }
-  }
-  return res.slice(0, -1)
-}
 
 const getAvailableYears = async (): Promise<number[]> => {
   const [enterYear, [currentXn]] = await Promise.all([
@@ -34,6 +23,12 @@ const getAvailableYears = async (): Promise<number[]> => {
   }
   return res
 }
+
+const hasEyeData = (eye: Fitness['eye'] | undefined): boolean =>
+  eye !== undefined &&
+  Object.values(eye).some(
+    value => typeof value === 'string' && value.trim() !== ''
+  )
 
 const Index: React.FC = () => {
   const [years] = usePromise(getAvailableYears, [], [getAvailableYears])
@@ -113,24 +108,11 @@ const Index: React.FC = () => {
           <NoData text='暂无体测数据' />
         ) : (
           <>
-            <Card data={item} />
-            {item.items &&
-              item.items.map(project => {
-                return (
-                  <HalfCard
-                    key={project.name}
-                    name={project.name}
-                    color={project.class}
-                    rank={project.rank}
-                    score={project.score}
-                  />
-                )
-              })}
-            <Navigator
-              url={`/queryPage/PEQuery/eye?${obj2query(tabData[0]?.eye)}`}
-            >
-              <HalfCard name='视力' color='white' rank='' score='点击查看' />
-            </Navigator>
+            <Summary data={item} />
+            {item.items && item.items.length > 0 && (
+              <MetricList items={item.items} />
+            )}
+            {hasEyeData(item.eye) && <EyeCard data={item.eye} />}
           </>
         )}
       </PullRefresh>

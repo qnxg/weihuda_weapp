@@ -1,0 +1,143 @@
+@use 'sass:color';
+@use '~@/utils/scss/global' as *;
+
+.container {
+  @include shadow;
+  width: $defaultWidth;
+  margin: 20px auto 0 auto;
+  padding: 4px 26px;
+  box-sizing: border-box;
+
+  .divider {
+    height: 0;
+    border-bottom: 1px solid $forthTextColor;
+  }
+
+  .row {
+    padding: 20px 0;
+
+    .line {
+      @include flex(space-between, center);
+
+      & + .line {
+        margin-top: 10px;
+      }
+    }
+  }
+
+  .title {
+    @include flex(flex-start, center);
+    flex: 1;
+    min-width: 0;
+    color: $primaryTextColor;
+    letter-spacing: 0.2px;
+
+    .name {
+      font-size: $fontNormal;
+      font-weight: bold;
+      line-height: 40px;
+    }
+
+    .weight {
+      font-size: $fontMedium;
+      line-height: 40px;
+      color: $thirdTextColor;
+      letter-spacing: 0;
+    }
+  }
+
+  .detail {
+    flex: 1;
+    min-width: 0;
+    font-size: $fontMedium;
+    line-height: 34px;
+    color: $thirdTextColor;
+  }
+
+  .score {
+    @include flex(flex-end, baseline);
+    flex: none;
+    margin-left: 20px;
+
+    .value {
+      font-size: $fontBig;
+      font-weight: bold;
+      line-height: 40px;
+      color: $primaryTextColor;
+    }
+
+    .unit {
+      margin-left: 4px;
+      font-size: $fontSmall;
+      color: $thirdTextColor;
+    }
+
+    .sep {
+      align-self: center;
+      width: 2px;
+      height: 26px;
+      margin: 0 14px;
+      background-color: $forthTextColor;
+    }
+
+    .contribution {
+      font-size: $fontMedium;
+      color: $secondTextColor;
+    }
+  }
+
+  .rank {
+    flex: none;
+    margin-left: 20px;
+    padding: 0 14px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 18px;
+    font-size: $fontSmall;
+    color: #fff;
+    background-color: #8f85d9;
+    letter-spacing: 0.2px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    @include darkShadow;
+
+    .divider {
+      border-bottom-color: #353535;
+    }
+
+    .title {
+      .name {
+        color: $darkTextColor;
+      }
+
+      .weight {
+        color: color.adjust($darkTextColor, $lightness: -15%, $space: hsl);
+      }
+    }
+
+    .detail {
+      color: color.adjust($darkTextColor, $lightness: -15%, $space: hsl);
+    }
+
+    .score {
+      .value {
+        color: $darkTextColor;
+      }
+
+      .unit {
+        color: color.adjust($darkTextColor, $lightness: -15%, $space: hsl);
+      }
+
+      .sep {
+        background-color: #4a4a4a;
+      }
+
+      .contribution {
+        color: color.adjust($darkTextColor, $lightness: -10%, $space: hsl);
+      }
+    }
+  }
+}
